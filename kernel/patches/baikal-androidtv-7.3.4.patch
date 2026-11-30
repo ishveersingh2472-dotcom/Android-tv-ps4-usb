@@ -1,0 +1,26 @@
+diff --git a/drivers/gpu/drm/drm_modeset_helper.c b/drivers/gpu/drm/drm_modeset_helper.c
+index e54584da4..f005dc47a 100644
+--- a/drivers/gpu/drm/drm_modeset_helper.c
++++ b/drivers/gpu/drm/drm_modeset_helper.c
+@@ -109,6 +109,8 @@ EXPORT_SYMBOL(drm_helper_mode_fill_fb_struct);
+ static const uint32_t safe_modeset_formats[] = {
+ 	DRM_FORMAT_XRGB8888,
+ 	DRM_FORMAT_ARGB8888,
++	DRM_FORMAT_XBGR8888,
++	DRM_FORMAT_ABGR8888,
+ };
+ 
+ static const struct drm_plane_funcs primary_plane_funcs = {
+diff --git a/drivers/net/wireless/mediatek/mt76x8/drv_wlan/MT6632/wlan/os/linux/gl_init.c b/drivers/net/wireless/mediatek/mt76x8/drv_wlan/MT6632/wlan/os/linux/gl_init.c
+index 5230b93ba..01ea58e50 100755
+--- a/drivers/net/wireless/mediatek/mt76x8/drv_wlan/MT6632/wlan/os/linux/gl_init.c
++++ b/drivers/net/wireless/mediatek/mt76x8/drv_wlan/MT6632/wlan/os/linux/gl_init.c
+@@ -1557,7 +1557,7 @@ static void wlanCreateWirelessDevice(void)
+ 	prWiphy->n_cipher_suites = ARRAY_SIZE(mtk_cipher_suites);
+ 
+ 	/* CFG80211_VERSION_CODE >= 3.3 */
+-	prWiphy->flags = WIPHY_FLAG_HAS_REMAIN_ON_CHANNEL;
++	prWiphy->flags = WIPHY_FLAG_HAS_REMAIN_ON_CHANNEL | WIPHY_FLAG_NETNS_OK;
+ 
+ 	/* CFG80211_VERSION_CODE >= 3.2 */
+ #if (CFG_SUPPORT_ROAMING == 1)

@@ -1,0 +1,1 @@
+panic=0 clocksource=tsc consoleblank=0 net.ifnames=0 radeon.dpm=0 amdgpu.dpm=0 dummy.numdummies=0 drm.debug=0 console=tty0 psi=1 cfg80211.ieee80211_regdom=IN rdinit=/init enforcing=0 androidboot.selinux=permissive
