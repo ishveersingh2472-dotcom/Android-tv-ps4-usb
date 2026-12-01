@@ -40,3 +40,24 @@ If you hit an issue or test on another southbridge (**Aeolia** / **Belize**), pl
 #### Southbridge, GPU & Wi-Fi Drivers
 - **Aeolia & Belize (GPU & Marvell Wi-Fi):** Both GPU (`amdgpu`) and Marvell (`mwifiex`) Wi-Fi drivers are already built into `bzImage` (with Liverpool/Gladius and Marvell firmware inside `initramfs.cpio.gz`). For **Aeolia** or any **Marvell-based** console, you don't need to copy any extra Wi-Fi driver file.
 - **Baikal & Newer Belize (MediaTek MT7668 Wi-Fi):** You **must** also copy `mt7668-wifi.tar.gz` into `/app/ps4-android/` on the ext4 partition (it loads automatically when MT7668 `0x037a:0x7608` is detected).
+
+### `ps4android` (ext4 Partition) Setup & Wi-Fi Files
+
+Create `/app/ps4-android/` on the ext4 partition with these files:
+
+```text
+ps4android (ext4)/
+└── app/
+    └── ps4-android/
+        ├── system.img               # Extracted from system.sfs
+        ├── bundled-apps/            # Extracted from bundled-apps.sfs (run: chmod -R a+rX bundled-apps/)
+        ├── libgallium-baseline.so   # 64-bit PS4 Mesa/Gallium graphics library
+        ├── ndk-translation.tar.gz   # ARM native-bridge support
+        ├── mt7668-wifi.tar.gz       # Required ONLY for MediaTek MT7668 (Baikal / late Belize)
+        ├── data-gib.txt             # Userdata size in GiB (e.g. 32)
+        ├── ready                    # Installation marker file
+        │
+        ├── data.img                 # (Auto-created on first boot) 32 GiB sparse ext4 userdata
+        ├── data-ready               # (Auto-created on first boot) Userdata completion marker
+        ├── device-id                # (Auto-created on first boot) Random device ID
+        └── logs/                    # (Auto-created on boot) Runtime & previous boot logs
