@@ -10,5 +10,3 @@ Android TV for PS4 Pro (Baikal / External USB Edition)
 ​Wi-Fi / Bluetooth: MediaTek MT7668 SDIO (0x037a:0x7608 / 0x037a:0x7668)
 ​Storage: External USB drive (MBR: 100 MB FAT32 PS4BOOT + ext4 ps4android)
 ​Repository Layout
-
-yeah it's ai based description because I am lazy. but it contains all the necessary patch and changes made to kernel with help of ai and making it possible to run Android tv for baikal + (all other southbridges) externally. 
