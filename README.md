@@ -10,3 +10,33 @@ Android TV for PS4 Pro (Baikal / External USB Edition)
 ​Wi-Fi / Bluetooth: MediaTek MT7668 SDIO (0x037a:0x7608 / 0x037a:0x7668)
 ​Storage: External USB drive (MBR: 100 MB FAT32 PS4BOOT + ext4 ps4android)
 ​Repository Layout
+
+---
+
+### External USB Installation (Experimental)
+
+> **Prerequisites:** A jailbroken PS4 (GoldHEN) with a PS4 Linux payload, a USB drive (**USB 3.0** recommended for 4K 60fps; **USB 2.0** works well at 2K 60fps), and the base Android TV images from [`odiecay/android-tv-ps4`](https://github.com/odiecay/android-tv-ps4/releases).
+
+1. **Partition the USB Drive (MBR):**
+   - **Partition 1 (`PS4BOOT`):** ~100 MB, **FAT32**
+   - **Partition 2 (`ps4android`):** Remaining space, **ext4**
+2. **Set Up `PS4BOOT` (FAT32):**
+   - Copy `bzImage` and `bootargs.txt` from this release to the root of `PS4BOOT` *(edit `cfg80211.ieee80211_regdom=IN` in `bootargs.txt` to your country code if needed)*.
+   - Copy your `initramfs.cpio.gz` (configured for external USB boot, `xt_quota2.ko`, and Gladius `amdgpu` firmware) to `PS4BOOT`.
+3. **Set Up `ps4android` (ext4):**
+   - Place your Android TV runtime files under `/app/ps4-android/` (`system.img`, `bundled-apps/`, etc.) and ensure readable permissions (`chmod -R a+rX`).
+4. **Boot:**
+   - Plug the USB drive into your PS4, enable **GoldHEN**, and run your **PS4 Linux** payload.
+
+---
+
+### Reporting Bugs
+If you hit an issue or test on another southbridge (**Aeolia** / **Belize**), please open an issue on this repository (or PM me on Discord) with:
+- **Console Details:** PS4 model (Fat / Slim / Pro), firmware & GoldHEN version, and Southbridge (check PS4 *Settings → System → System Information*).
+- **Storage:** USB 2.0 or USB 3.0 drive.
+- **Issue:** Black screen, boot loop, Wi-Fi/BT, audio, or app crash.
+- **Logs (if ADB connects):** Attach `adb shell dmesg` and `adb logcat -d -b crash,main` output.
+
+#### Southbridge, GPU & Wi-Fi Drivers
+- **Aeolia & Belize (GPU & Marvell Wi-Fi):** Both GPU (`amdgpu`) and Marvell (`mwifiex`) Wi-Fi drivers are already built into `bzImage` (with Liverpool/Gladius and Marvell firmware inside `initramfs.cpio.gz`). For **Aeolia** or any **Marvell-based** console, you don't need to copy any extra Wi-Fi driver file.
+- **Baikal & Newer Belize (MediaTek MT7668 Wi-Fi):** You **must** also copy `mt7668-wifi.tar.gz` into `/app/ps4-android/` on the ext4 partition (it loads automatically when MT7668 `0x037a:0x7608` is detected).
