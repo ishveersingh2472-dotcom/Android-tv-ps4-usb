@@ -69,23 +69,23 @@ Tested on **PS4 Pro — Baikal B1 (`0x30201`)**, FW `12.00` (`GoldHEN v2.4b18.14
 
 | Android TV Home | Installed Apps |
 | :---: | :---: |
-| [20261130_210027.jpg] | [20261130_210041.jpg] |
+| <img src='20261130_210027.jpg'> | <img src='20261130_210041.jpg'> |
 
 | Magisk 31.1 (`Ramdisk: Yes`) | Magisk Superuser |
 | :---: | :---: |
-| [20261130_210055.jpg] | [20261130_210109.jpg] |
+| <img src='20261130_210055.jpg'> | <img src='20261130_210109.jpg'> |
 
 | Root Verification | Network & Wi-Fi |
 | :---: | :---: |
-| [20261130_210119.jpg] | [20261130_210144.jpg] |
+| <img src='20261130_210119.jpg'> | <img src='20261130_210144.jpg'> |
 
 | About (`PlayStation 4` / Android TV 13) | Bluetooth Audio & Controller |
 | :---: | :---: |
-| [20261130_210206.jpg] | [20261130_210217.jpg] |
+| <img src='20261130_210206.jpg'> | <img src='20261130_210217.jpg'> |
 
 <details>
 <summary>PS4 System Information (Baikal B1 0x30201)</summary>
 
-[20261130_210417.jpg]
+<img src='20261130_210417.jpg'>
 
 </details>
