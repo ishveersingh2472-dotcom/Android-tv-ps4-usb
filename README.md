@@ -60,7 +60,8 @@ ps4android (ext4)/
         ├── data.img                 # (Auto-created on first boot) 32 GiB sparse ext4 userdata
         ├── data-ready               # (Auto-created on first boot) Userdata completion marker
         ├── device-id                # (Auto-created on first boot) Random device ID
-        └── logs/                    # (Auto-created on boot) Runtime & previous boot logs```
+        └── logs/                    # (Auto-created on boot) Runtime & previous boot logs
+```
 
 ## Tested & Screenshots
 
