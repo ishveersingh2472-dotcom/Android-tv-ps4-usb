@@ -89,3 +89,13 @@ Tested on **PS4 Pro — Baikal B1 (`0x30201`)**, FW `12.00` (`GoldHEN v2.4b18.14
 <img src='20261130_210417.jpg'>
 
 </details>
+
+### USB Pendrive & Partition Layout
+
+| USB Screenshot 1 | USB Screenshot 2 |
+| :---: | :---: |
+| <img src='Screenshot_20261201_153454_NTFS Reader.jpg'> | <img src='Screenshot_20261201_153459_NTFS Reader.jpg'> |
+
+| USB Screenshot 3 | USB Screenshot 4 |
+| :---: | :---: |
+| <img src='Screenshot_20261201_153514_NTFS Reader.jpg'> | <img src='Screenshot_20261201_153522_NTFS Reader.jpg'> |
